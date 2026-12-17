@@ -177,6 +177,7 @@ h1,h2,.jua{font-weight:800;letter-spacing:-.03em}
       <button class="ic" id="selBack" aria-label="처음으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <h2>스테이지</h2>
       <span class="pill"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><b id="selStars">0</b>/<span id="selMax">36</span></span>
+      <button class="ic" id="selSet" aria-label="설정"></button>
     </header>
     <div class="grid" id="grid"></div>
   </section>
@@ -1033,6 +1034,8 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 $('#playBtn').addEventListener('click',()=>{audio();show('sel')});
 $('#howBtn').addEventListener('click',()=>openSheet(HOW,'how'));
 $('#setBtn').addEventListener('click',()=>{audio();openSheet(SETTINGS(false),'how')});
+$('#selSet').innerHTML=$('#setBtn').innerHTML;
+$('#selSet').addEventListener('click',()=>{audio();openSheet(SETTINGS(false),'how')});
 $('#selBack').addEventListener('click',()=>show('home'));
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;if(!isOpen(i)){toast('이전 스테이지를 클리어하면 열려요');return}audio();enter(i)});
 $('#backBtn').addEventListener('click',back);
